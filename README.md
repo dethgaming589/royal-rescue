@@ -43,12 +43,10 @@ Fly from galaxy to galaxy, land on planets and free the captured princesses. Bea
 
 One command downloads the game, builds it and adds it to your app launcher. Run it again to update.
 
-**First time only:** install the tools. This example is for Arch and CachyOS. While this repository is private, you also need to sign in with an account that has access.
+**First time only:** install the tools. This example is for Arch and CachyOS. No GitHub account or sign-in is needed when the repository is public.
 
 ```bash
-sudo pacman -S --needed git github-cli python binutils
-gh auth login
-gh auth setup-git
+sudo pacman -S --needed git python binutils
 ```
 
 **Royal Rescue**
