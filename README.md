@@ -41,11 +41,23 @@ Fly from galaxy to galaxy, land on planets and free the captured princesses. Bea
 
 ## Install on Linux
 
-This builds the game and adds it to your app launcher. It needs Python 3 and, the first time, an internet connection.
+One command downloads the game, builds it and adds it to your app launcher. Run it again to update.
 
+**First time only:** install the tools. This example is for Arch and CachyOS. While this repository is private, you also need to sign in with an account that has access.
+
+```bash
+sudo pacman -S --needed git github-cli python binutils
+gh auth login
+gh auth setup-git
 ```
-bash install.sh
+
+**Royal Rescue**
+
+```bash
+test -d ~/royal-rescue/.git && git -C ~/royal-rescue pull || git clone https://github.com/dethgaming589/royal-rescue.git ~/royal-rescue && bash ~/royal-rescue/install.sh
 ```
+
+The first build needs an internet connection and takes a few minutes.
 
 ## Play from source
 
