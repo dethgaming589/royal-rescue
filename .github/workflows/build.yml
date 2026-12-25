@@ -52,3 +52,37 @@ jobs:
           name: RoyalRescue-android-apk
           path: apk/bin/*.apk
           if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [windows-exe, linux-targz]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: RoyalRescue-windows-exe
+          path: windows
+      - uses: actions/download-artifact@v4
+        with:
+          name: RoyalRescue-linux
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd windows && zip -r ../RoyalRescue-windows.zip .)
+          cat > notes.md <<'NOTES'
+          The first release of Royal Rescue, a pixel-art space adventure by dethdatgamer (Deth Media).
+
+          **Windows:** download RoyalRescue-windows.zip, choose Extract All, then run RoyalRescue.exe. Keep intro_video.dat beside it.
+
+          **Linux:** download RoyalRescue-linux.tar.gz, then run:
+
+              tar -xzf RoyalRescue-linux.tar.gz
+              bash RoyalRescue/install.sh
+
+          This adds the game to your app launcher.
+
+          **Android:** not included in this release.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz --repo "$GITHUB_REPOSITORY" --title "Royal Rescue ${GITHUB_REF_NAME#v}" --notes-file notes.md
