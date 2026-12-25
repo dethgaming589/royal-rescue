@@ -69,7 +69,8 @@ python royal_rescue.py
 | K | Save |
 | G | Starbreaker |
 | E | Leave a wormhole |
-| 6 7 8 (hangar) | Change gun, gun mod and beam color |
+| 6 7 8 (hangar) | Change ship gun, gun mod and beam color |
+| 9 (hangar) | Change your character's gun |
 | Esc | Settings |
 
 ## Builds
