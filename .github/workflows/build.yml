@@ -1,0 +1,54 @@
+name: Build Royal Rescue
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pygame-ce pyinstaller
+      - run: pyinstaller --noconfirm --onefile --windowed --name RoyalRescue royal_rescue.py
+      - run: Copy-Item intro_video.dat dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoyalRescue-windows-exe
+          path: dist/
+
+  linux-targz:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pygame-ce pyinstaller
+      - run: |
+          pyinstaller --noconfirm --onefile --name RoyalRescue --distpath out/RoyalRescue royal_rescue.py
+          cp intro_video.dat icon.png install.sh out/RoyalRescue/
+          tar -czf RoyalRescue-linux.tar.gz -C out RoyalRescue
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoyalRescue-linux
+          path: RoyalRescue-linux.tar.gz
+
+  android-apk:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir apk
+          cp royal_rescue.py apk/main.py
+          cp intro_video.dat icon.png apk/
+          cp android/buildozer.spec apk/
+          chmod -R 777 apk
+          docker run --rm --volume "$PWD/apk":/home/user/hostcwd kivy/buildozer android debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RoyalRescue-android-apk
+          path: apk/bin/*.apk
+          if-no-files-found: error
