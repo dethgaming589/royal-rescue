@@ -85,4 +85,8 @@ jobs:
 
           **Android:** not included in this release.
           NOTES
-          gh release create "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz --repo "$GITHUB_REPOSITORY" --title "Royal Rescue ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz --repo "$GITHUB_REPOSITORY" --title "Royal Rescue ${GITHUB_REF_NAME#v}" --notes-file notes.md
+          fi
