@@ -20,6 +20,25 @@ Fly from galaxy to galaxy, land on planets and free the captured princesses. Bea
 |---|---|---|
 | ![Princess rescue](media/rescue.png) | ![Caverns](media/caverns.png) | ![Deth Media splash](media/splash.png) |
 
+| Cockpit | Boss fight | The void |
+|---|---|---|
+| ![Cockpit](media/cockpit.png) | ![Boss fight](media/boss.png) | ![The void monster](media/void.png) |
+
+| Crystal Swarm | Survival |
+|---|---|
+| ![Crystal Swarm](media/swarm.png) | ![Survival](media/survival.png) |
+
+## What is in this repository
+
+| File | What it is |
+|---|---|
+| `royal_rescue.py` | The game's source code |
+| `intro_video.dat` | Title screen footage |
+| `install.sh` | Builds the game and adds it to your Linux app launcher |
+| `.github/workflows/build.yml` | Builds the Windows, Linux and Android versions |
+| `android/` | Android build settings |
+| `media/` | Screenshots and the video preview |
+
 ## Install on Linux
 
 This builds the game and adds it to your app launcher. It needs Python 3 and, the first time, an internet connection.
