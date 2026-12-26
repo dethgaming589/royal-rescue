@@ -39,7 +39,7 @@ Fly from galaxy to galaxy, land on planets and free the captured princesses. Bea
 - 39 playable characters, each with one of four special moves
 - Original dubstep, rock and techno loops, with a song picker in Settings
 - Bigger magazines and faster reloads from the trade ship
-- Controller button pictures in the cockpit and on-screen prompts
+- Button pictures, for keyboard or controller, in the cockpit, menus and every on-screen prompt
 - Cockpit battles, bosses, abilities and a 72-skill tree
 - Wormholes, dark holes and voids
 - Top-down adventures and side-scrolling caverns
