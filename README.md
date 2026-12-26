@@ -36,6 +36,7 @@ Fly from galaxy to galaxy, land on planets and free the captured princesses. Bea
 
 - A status box that counts the princesses aboard
 - A holographic star map on the dashboard showing the current constellation
+- Die in a void or a dark hole and the run is over: your save is erased and you start again at level 1
 - Seventy princesses to rescue, each with her own look
 - 39 playable characters, each with one of four special moves
 - Original dubstep, rock and techno loops, with a song picker in Settings
