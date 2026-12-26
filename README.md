@@ -134,6 +134,8 @@ python royal_rescue.py
 
 ## On an Android phone
 
+Get **RoyalRescue.apk** from the [latest release](https://github.com/dethgaming589/royal-rescue/releases/latest), with no GitHub account needed. For the newest untested build, see below.
+
 Open the latest run under **Actions** and, under **Artifacts**, download **RoyalRescue.apk**. It is the app itself, with no zip to open. If an older copy is installed, uninstall it first, because each build is signed differently. Turn the phone upright or sideways: the game fits the whole screen either way (your phone's auto-rotate must be on). Tap menus directly, or use the buttons on the glass.
 
 ![The game on an Android phone, upright and sideways](media/phone.png)

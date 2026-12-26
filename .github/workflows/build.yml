@@ -60,7 +60,7 @@ jobs:
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows-exe, linux-targz]
+    needs: [windows-exe, linux-targz, android-apk]
     runs-on: ubuntu-22.04
     permissions:
       contents: write
@@ -72,12 +72,15 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: RoyalRescue-linux
+      - uses: actions/download-artifact@v8
+        with:
+          name: RoyalRescue.apk
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
           (cd windows && zip -r ../RoyalRescue-windows.zip .)
           cat > notes.md <<'NOTES'
-          The first release of Royal Rescue, a pixel-art space adventure by dethdatgamer (Deth Media).
+          **Rated 18+ (adults only).** Royal Rescue is a pixel-art space adventure by dethdatgamer (Deth Media).
 
           **Windows:** download RoyalRescue-windows.zip, choose Extract All, then run RoyalRescue.exe. Keep intro_video.dat beside it.
 
@@ -88,10 +91,10 @@ jobs:
 
           This adds the game to your app launcher.
 
-          **Android:** not included in this release.
+          **Android:** download RoyalRescue.apk and tap it. If an older copy is installed, uninstall it first. It is a test build, so your phone may warn you about an unknown app.
           NOTES
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz RoyalRescue.apk --repo "$GITHUB_REPOSITORY" --clobber
           else
-            gh release create "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz --repo "$GITHUB_REPOSITORY" --title "Royal Rescue ${GITHUB_REF_NAME#v}" --notes-file notes.md
+            gh release create "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz RoyalRescue.apk --repo "$GITHUB_REPOSITORY" --title "Royal Rescue ${GITHUB_REF_NAME#v}" --notes-file notes.md
           fi
