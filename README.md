@@ -1,5 +1,7 @@
 # Royal Rescue
 
+**Rated 18+ (adults only).** The game asks your age the first time you open it.
+
 A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python with pygame.
 
 ![Gameplay preview](media/preview.gif)

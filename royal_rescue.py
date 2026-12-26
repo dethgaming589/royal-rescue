@@ -369,7 +369,7 @@ SETTINGS_FILE = os.path.join(GAME_FOLDER, "royal_settings.json")
 settings = {"controls": "Auto", "music": True, "sound": True, "pad_type": "Auto", "binds": {},
             "music_source": "Game", "music_folder": "", "display": "Full screen", "resolution": "Auto",
             "music_volume": 100, "sound_volume": 100, "shake": True, "upscaler": "Sharp", "song": "Auto",
-            "keep_song": False,
+            "keep_song": False, "adult": False,
             "player_name": "dethdatgamer", "initials": "DDG"}
 try:
     with open(SETTINGS_FILE) as file:
@@ -6955,9 +6955,51 @@ def shadow_form(image, foot, floor, age, fade):
     screen.blit(image, box)
 
 
+def age_gate():
+    """Royal Rescue is rated 18+. Asks once, and remembers a yes. False means close the game."""
+    if settings["adult"]:
+        return True
+    buttons = [pygame.Rect(70, 420, WIDTH - 140, 64), pygame.Rect(70, 506, WIDTH - 140, 64)]
+    choice, answer = -1, None  # nothing is highlighted, so a stray press does nothing
+    while True:
+        for event in menu_events(2):
+            if event.type == pygame.QUIT:
+                return False
+            if event.type == MENU_MOVE:
+                choice = 0 if choice < 0 else (choice + event.step) % 2
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_AC_BACK:
+                    return False
+                if event.key in (pygame.K_UP, pygame.K_DOWN):
+                    choice = 0 if event.key == pygame.K_UP else 1
+                elif event.key in (pygame.K_1, pygame.K_2):
+                    answer = event.key - pygame.K_1
+                elif event.key in (MENU_PICK, pygame.K_RETURN) and choice >= 0:
+                    answer = choice
+        if answer == 1:
+            return False
+        if answer == 0:
+            settings["adult"] = True
+            save_settings()
+            return True
+        screen.fill((12, 4, 28))
+        for text, size, color, y in (("18+", 130, (255, 90, 130), 170), ("ADULTS ONLY", 52, (255, 255, 255), 270),
+                                     ("Are you 18 or older?", 34, (200, 200, 240), 350)):
+            words = ToonFont(None, size).render(text, True, color)
+            screen.blit(words, words.get_rect(center=(WIDTH // 2, y)))
+        for i, (label, color) in enumerate((("Yes, I am 18 or older", MINT), ("No, close the game", PINK))):
+            glass_button(buttons[i], label, color, lit=choice == i, size=28,
+                         icon="" if pad_in_use() or touch_mode() else f"key:{i + 1}")
+            register(buttons[i], pygame.K_1 + i)
+        show()
+        clock.tick(30)
+
+
 def splash():
     """The maker's card. The void monster speaks DETH MEDIA, then two sleepers turn up on top of it.
     Any key or click skips it."""
+    if not age_gate():
+        return False
     words = (make_word("DETH", 22), make_word("MEDIA", 18))
     homes = ((WIDTH // 2, 290), (WIDTH // 2, 440))
     roof = homes[0][1] - words[0].get_height() // 2 + words[0].get_bounding_rect().top + 14
@@ -7114,6 +7156,8 @@ def title_screen():
         bob = math.sin(t / 35) * 4
         screen.blit(name, name.get_rect(midtop=(WIDTH // 2, 18 + bob)))
         screen.blit(second, second.get_rect(midtop=(WIDTH // 2, 172 + bob)))
+        rated = ToonFont(None, 34).render("18+", True, (255, 90, 130))
+        screen.blit(rated, rated.get_rect(topright=(WIDTH - 14, 12)))
         extra_title = ToonFont(None, 32).render("ROYAL RESCUE", True, (255, 220, 110))
         screen.blit(extra_title, extra_title.get_rect(center=(WIDTH // 2, 300 + bob)))
         screen.blit(credit, credit.get_rect(center=(WIDTH // 2, 340 + bob)))
