@@ -35,6 +35,7 @@ A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python 
 Fly from galaxy to galaxy, land on planets and free the captured princesses. Beat the boss of a side-scrolling cavern, open her crystal cage and fly her home, where the two of you share a slow dance by lamplight.
 
 - A status box that counts the princesses aboard
+- A holographic star map on the dashboard showing the current constellation
 - Seventy princesses to rescue, each with her own look
 - 39 playable characters, each with one of four special moves
 - Original dubstep, rock and techno loops, with a song picker in Settings
