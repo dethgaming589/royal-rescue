@@ -204,3 +204,7 @@ Each push builds the game for Windows, Linux and Android. Open **Actions**, choo
 ## The princesses
 
 Six to rescue, each with her own look: Vesper, Marigold, Nyra, Sunniva, Odessa and Calliope. A new one is waiting after each rescue, and then they come round again.
+
+## Choosing the music
+
+In Settings, open **My music** and pick **Choose a song**. Leave it on **Game picks**, stick to one style (dubstep, rock, techno or classic), or choose any single song.
