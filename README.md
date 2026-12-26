@@ -222,6 +222,10 @@ Each push builds the game for Windows, Linux and Android. Open **Actions**, choo
 
 Seventy to rescue, each with her own mix of hair, gown and colors. A new one is waiting after each rescue, and after the seventieth they come round again.
 
+## Screen resolution
+
+In **Settings**, press **8** to step through the resolutions until you see **1920x1080**. The game keeps its own tall picture: in **Full screen** it is stretched to fill the screen, and in **Windowed** it has bars at the sides.
+
 ## Choosing the music
 
 In Settings, open **My music** and pick **Choose a song**. Leave it on **Game picks**, stick to one style (dubstep, rock, techno or classic), or choose any single song.
