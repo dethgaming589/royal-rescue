@@ -138,6 +138,8 @@ Get **RoyalRescue.apk** from the [latest release](https://github.com/dethgaming5
 
 Open the latest run under **Actions** and, under **Artifacts**, download **RoyalRescue.apk**. It is the app itself, with no zip to open. If an older copy is installed, uninstall it first, because each build is signed differently. Turn the phone upright or sideways: the game fits the whole screen either way (your phone's auto-rotate must be on). Tap menus directly, or use the buttons on the glass.
 
+Version 2.1 of the Android app is built with Buildozer and **pygame-ce 2.5.9** (older releases use pygame 2.1). It needs Android 7 or newer. The build recipe is in `android/p4a-recipes/`.
+
 ![The game on an Android phone, upright and sideways](media/phone.png)
 
 ## Mouse and custom controls
