@@ -1,101 +1,50 @@
-name: Build Royal Rescue
+name: Try the APK on an emulator
 on:
   push:
-  workflow_dispatch:
-
+    branches: [apk-test]
 jobs:
-  windows-exe:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install pygame-ce pyinstaller
-      - run: pyinstaller --noconfirm --onefile --windowed --icon icon.ico --name RoyalRescue royal_rescue.py
-      - run: Copy-Item intro_video.dat dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: RoyalRescue-windows-exe
-          path: dist/
-
-  linux-targz:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: pip install pygame-ce pyinstaller
-      - run: |
-          pyinstaller --noconfirm --onefile --name RoyalRescue --distpath out/RoyalRescue royal_rescue.py
-          cp intro_video.dat icon.png install.sh out/RoyalRescue/
-          tar -czf RoyalRescue-linux.tar.gz -C out RoyalRescue
-      - uses: actions/upload-artifact@v4
-        with:
-          name: RoyalRescue-linux
-          path: RoyalRescue-linux.tar.gz
-
-  android-apk:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - run: |
-          mkdir apk
-          cp royal_rescue.py apk/main.py
-          cp intro_video.dat icon.png apk/
-          cp android/buildozer.spec apk/
-          # make the music and sounds now, so the phone does not have to at every start
-          pip install pygame-ce
-          python3 android/bake_audio.py royal_rescue.py apk/audio.dat
-          cp -r android/p4a-recipes apk/
-          chmod -R 777 apk
-          docker run --rm --volume "$PWD/apk":/home/user/hostcwd --volume "$PWD/android/build_apk.py":/home/user/build_apk.py:ro --entrypoint python3 kivy/buildozer /home/user/build_apk.py android debug
-      # one file with a plain name, downloaded as it is instead of inside a zip
-      - run: cp apk/bin/*.apk RoyalRescue.apk
-      - uses: actions/upload-artifact@v7
-        with:
-          path: RoyalRescue.apk
-          archive: false
-          if-no-files-found: error
-
-  release:
-    if: startsWith(github.ref, 'refs/tags/v')
-    needs: [windows-exe, linux-targz, android-apk]
-    runs-on: ubuntu-22.04
+  try:
+    runs-on: ubuntu-latest
     permissions:
-      contents: write
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        app:
+          - {repo: royal-rescue, run: "52012185291", name: RoyalRescue}
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: RoyalRescue-windows-exe
-          path: windows
-      - uses: actions/download-artifact@v4
-        with:
-          name: RoyalRescue-linux
       - uses: actions/download-artifact@v8
         with:
-          name: RoyalRescue.apk
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          (cd windows && zip -r ../RoyalRescue-windows.zip .)
-          cat > notes.md <<'NOTES'
-          **Rated 18+ (adults only).** Royal Rescue is a pixel-art space adventure by dethdatgamer (Deth Media).
-
-          **Windows:** download RoyalRescue-windows.zip, choose Extract All, then run RoyalRescue.exe. Keep intro_video.dat beside it.
-
-          **Linux:** download RoyalRescue-linux.tar.gz, then run:
-
-              tar -xzf RoyalRescue-linux.tar.gz
-              bash RoyalRescue/install.sh
-
-          This adds the game to your app launcher.
-
-          **Android:** download RoyalRescue.apk and tap it. If an older copy is installed, uninstall it first. It is a test build, so your phone may warn you about an unknown app.
-          NOTES
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz RoyalRescue.apk --repo "$GITHUB_REPOSITORY" --clobber
-          else
-            gh release create "$GITHUB_REF_NAME" RoyalRescue-windows.zip RoyalRescue-linux.tar.gz RoyalRescue.apk --repo "$GITHUB_REPOSITORY" --title "Royal Rescue ${GITHUB_REF_NAME#v}" --notes-file notes.md
-          fi
+          name: ${{ matrix.app.name }}.apk
+          repository: dethgaming589/${{ matrix.app.repo }}
+          run-id: ${{ matrix.app.run }}
+          github-token: ${{ github.token }}
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          pip install pillow
+          cat > try.sh <<'SH'
+          set -x
+          adb install -r "$1"
+          pkg=$(adb shell pm list packages -3 | head -1 | cut -d: -f2 | tr -d '\r')
+          adb logcat -c
+          adb shell monkey -p $pkg -c android.intent.category.LAUNCHER 1
+          sleep 90
+          echo "ALIVE: $(adb shell pidof $pkg)"
+          adb logcat -d | grep -E "python|Python|SDL|FATAL|AndroidRuntime|DEBUG   :" | tail -150
+          adb exec-out screencap -p > shot.png
+          python3 -c "
+          from PIL import Image
+          import base64, io
+          i = Image.open('shot.png').convert('RGB'); i.thumbnail((400, 800)); b = io.BytesIO(); i.save(b, 'JPEG', quality=60)
+          print('SHOT ' + base64.b64encode(b.getvalue()).decode())"
+          SH
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          script: bash try.sh ${{ matrix.app.name }}.apk
