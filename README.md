@@ -200,3 +200,7 @@ Each push builds the game for Windows, Linux and Android. Open **Actions**, choo
 ## Music
 
 - Original music made by the game, including dubstep, rock and techno loops, or play your own songs
+
+## The princesses
+
+Six to rescue, each with her own look: Vesper, Marigold, Nyra, Sunniva, Odessa and Calliope. A new one is waiting after each rescue, and then they come round again.

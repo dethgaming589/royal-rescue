@@ -3969,10 +3969,63 @@ PRINCESS = [  # our own design: a grown-up princess with violet hair and a teal 
 CROWN = ["y...y...y", "yy.yyy.yy", "yyyyyyyyy", "yryybyyry", "yyyyyyyyy"]
 
 
+# five more grown-up princesses, each with her own hair, gown and colors
+MARIGOLD = [  # big cloud of curls, sunburst circlet, flared coral gown
+    "....hhhhhhh....", "..hhhhygyhhhh..", ".hhhhyyyyyhhhh.", ".hhhsssssssdhh.", ".hhsksssssksdh.",
+    ".hhssssssssddh.", "..hhsssrrsddh..", "...hhhsssdhh...", "......sss......", "...gg.ttt.gg...",
+    "...s.ttltt.s...", "...s..ttt..s...", ".....ggggg.....", "....tttttuu....", "..ttttltttuuu..",
+    ".ttttttttttuuu.", "ggtggtggtggugg.",
+]
+NYRA = [  # long straight hair, moon tiara, narrow midnight gown with stars
+    "......yy.......", ".....y.........", "....hyhhhhh....", "...hhhhhhhhd...", "...hsssssssd...",
+    "...hsksssksd...", "...hsssssssd...", "...hhssrrsdd...", "...hh.sss.dd...", "...hhttttudd...",
+    "...hsttltusd...", "...hsttttusd...", "....stgggus....", ".....tltuu.....", ".....ttttu.....",
+    ".....ttltu.....", "....ttttttu....",
+]
+SUNNIVA = [  # two long braids, flower crown, leaf green dress
+    "...............", "....rlgrlgr....", "...hhhhhhhhh...", "...hhsssssdh...", "...hsksssksh...",
+    "...hssssssdh...", "...hhssrrshh...", "..hd..sss..hd..", "..dh.tlllt.dh..", "..hdsttttts.hd.",
+    "..dhs.ttt.sdh..", "..gg..ggg..gg..", ".....ttttu.....", "....tttltuu....", "....ttttttu....",
+    "...tltttltuu...", "...uuuuuuuuu...",
+]
+ODESSA = [  # short silver bob, tall crown, a captain's coat over boots
+    "....y..y..y....", "....yy.y.yy....", "....yyygyyy....", "...hhhhhhhhh...", "..hhhsssssdhh..",
+    "..hhsksssksdh..", "..hhsssssssdh..", "..hh.ssrrs.dh..", "......sss......", "...ggtlgltgg...",
+    "...ttttgtttu...", "...s.ttgtt.s...", ".....ggggg.....", "....ttgutgu....", "....tt.u.tu....",
+    "....kk.....kk..", "...kkk.....kkk.",
+]
+CALLIOPE = [  # high bun with a comb, wide layered rose gown
+    "......hhh......", ".....hhhhh.....", ".....dgygd.....", "....hhhhhhh....", "...hhsssssdh...",
+    "...hsksssksd...", "...hsssssssd...", "....ssrrrss....", "......sss......", "....ltttttu....",
+    "...s.ttttt.s...", "...s.ggggg.s...", "...ttttltttu...", "..lllllllllll..", "..ttttltttuuu..",
+    ".lllllllllllll.", "ttttttltttuuuuu",
+]
+
+
+def gown(h, d, s, t, u, l, g=(255, 220, 120)):
+    return {"y": (255, 210, 70), "h": h, "d": d, "s": s, "k": (52, 36, 70), "r": (214, 72, 104),
+            "t": t, "u": u, "l": l, "g": g}
+
+
+PRINCESSES = [  # name, picture, colors
+    ("Vesper", PRINCESS, gown((150, 90, 200), (105, 60, 150), (236, 180, 136), (60, 190, 180), (40, 130, 140), (150, 240, 225))),
+    ("Marigold", MARIGOLD, gown((74, 42, 36), (48, 28, 28), (150, 98, 68), (255, 120, 90), (196, 74, 66), (255, 186, 150))),
+    ("Nyra", NYRA, gown((34, 30, 54), (22, 20, 38), (245, 206, 170), (62, 70, 160), (40, 46, 112), (210, 220, 255))),
+    ("Sunniva", SUNNIVA, gown((236, 192, 84), (184, 132, 52), (250, 214, 184), (96, 170, 80), (60, 120, 62), (186, 232, 140))),
+    ("Odessa", ODESSA, gown((214, 220, 236), (150, 158, 190), (186, 128, 92), (176, 46, 62), (120, 30, 50), (255, 120, 120))),
+    ("Calliope", CALLIOPE, gown((190, 78, 50), (134, 50, 38), (228, 170, 128), (232, 106, 170), (170, 66, 130), (255, 186, 220))),
+]
+
+
+def princess_number():
+    """Which princess is next: a different one for each rescue, then round again."""
+    return globals().get("extra", {}).get("princesses", 0) % len(PRINCESSES)
+
+
 def princess_art():
-    return cached("princess", lambda: pixel_sprite(PRINCESS, {
-        "y": (255, 210, 70), "h": (150, 90, 200), "d": (105, 60, 150), "s": (236, 180, 136), "k": (52, 36, 70),
-        "r": (220, 80, 110), "t": (60, 190, 180), "u": (40, 130, 140), "l": (150, 240, 225), "g": (255, 220, 120)}))
+    number = princess_number()
+    _, rows, colors = PRINCESSES[number]
+    return cached(("princess", number), lambda: pixel_sprite(rows, colors))
 
 
 def crown_art():
@@ -4015,7 +4068,7 @@ def run_rescue():
                 screen.blit(block((92, 74, 130), 16, 10, i), (i, 480))
             draw_cell(360, 480, t < 60)
             draw_explorer(int(80 + min(1, t / 130) * 210), 460, (1, 0))
-            message_line("Princess rescued!", 120)
+            message_line(f"Princess {PRINCESSES[princess_number()][0]} rescued!", 120)
         elif t < 270:  # flying home
             space_backdrop((16, 12, 44))
             for i, star in enumerate(stars):
