@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>@NAME@</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;background:#0c041c;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{position:absolute;display:block;touch-action:none}
+#wait{position:absolute;inset:0;display:flex;flex-direction:column;gap:18px;align-items:center;justify-content:center;color:#fff4dc;font:18px sans-serif;text-align:center}
+#wait b{font:bold 36px sans-serif;color:#ffd24a}
+#wait span{max-width:85%}
+</style></head><body>
+<canvas id="screen" width="1" height="1"></canvas>
+<div id="wait"><b>@TITLE@</b><span id="msg">Loading...</span></div>
+<script src="pyodide/pyodide.js"></script>
+<script>
+const canvas = document.getElementById('screen'), ctx = canvas.getContext('2d', {alpha:false});
+const PREFIX = '@ID@:';
+let proxy = null, pixels = null, picture = null, input = [], last = 0, shown = false;
+
+// ---- the screen ----
+function fit(){ const k = Math.min(innerWidth/canvas.width, innerHeight/canvas.height); let w = canvas.width*k, h = canvas.height*k;
+  if(innerWidth-w < 5) w = innerWidth; if(innerHeight-h < 5) h = innerHeight;
+  Object.assign(canvas.style, {width:w+'px', height:h+'px', left:(innerWidth-w)/2+'px', top:(innerHeight-h)/2+'px'}); }
+function look(){ if(pixels) pixels.release(); pixels = proxy.getBuffer('u8clamped'); picture = new ImageData(pixels.data, canvas.width, canvas.height); }
+
+// ---- sound ----
+let audio = null; const sounds = [], channels = {};
+const context = () => { audio = audio || new AudioContext(); if(audio.state === 'suspended' && !document.hidden) audio.resume(); return audio; };
+function halt(n){ const c = channels[n]; if(c){ try { c.source.stop(); } catch(e){} delete channels[n]; } }
+
+window.app = {
+  screenSize(){ const d = devicePixelRatio || 1; return [Math.round(innerWidth*d), Math.round(innerHeight*d)]; },
+  screen(memory, w, h){ if(pixels) pixels.release(); pixels = null; if(proxy) proxy.destroy(); proxy = memory; canvas.width = w; canvas.height = h; look(); fit(); },
+  present(){ if(!proxy) return; if(!pixels.data.byteLength) look(); ctx.putImageData(picture, 0, 0);   // the memory moves when Python's heap grows
+    if(!shown){ shown = true; document.getElementById('wait').remove(); } },
+  frame(fps){ const gap = fps ? 1000/fps - 4 : 0; return new Promise(done => { const step = now => { if(now-last >= gap){ last = now; done(); } else requestAnimationFrame(step); }; requestAnimationFrame(step); }); },
+  takeInput(){ const got = input; input = []; return got; },
+  sound(bytes, rate){ const u = bytes.toJs ? bytes.toJs() : bytes; const v = new Int16Array(u.slice().buffer); sounds.push({v, rate, buffer:null}); return sounds.length-1; },
+  play(i, volume, loop, channel){ try { const a = context(), s = sounds[i];
+      if(!s.buffer){ s.buffer = a.createBuffer(1, Math.max(1, s.v.length), s.rate); const d = s.buffer.getChannelData(0); for(let k=0;k<s.v.length;k++) d[k] = s.v[k]/32768; s.v = null; }
+      const source = a.createBufferSource(), gain = a.createGain(); source.buffer = s.buffer; source.loop = loop; gain.gain.value = volume; source.connect(gain); gain.connect(a.destination);
+      if(channel >= 0){ halt(channel); channels[channel] = {source, gain}; } source.start(); } catch(e){ console.warn(e); } },
+  stop: halt,
+  volume(n, v){ if(channels[n]) channels[n].gain.gain.value = v; },
+  stored(){ const out = {}; try { for(const k of Object.keys(localStorage)) if(k.startsWith(PREFIX)) out[k.slice(PREFIX.length)] = localStorage.getItem(k); } catch(e){} return out; },
+  store(name, text){ try { localStorage.setItem(PREFIX+name, text); } catch(e){ console.warn(e); } },
+  quit(){ if(window.host) host.quit(); }
+};
+
+// ---- touches, keys and controller ----
+function touch(phase, e){ const r = canvas.getBoundingClientRect(); input.push(['touch', phase, e.pointerId, (e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height]); e.preventDefault(); }
+addEventListener('pointerdown', e => { context(); touch(0, e); });
+addEventListener('pointermove', e => { if(e.buttons) touch(1, e); });
+for(const n of ['pointerup','pointercancel']) addEventListener(n, e => touch(2, e));
+for(const [n, down] of [['keydown',true],['keyup',false]]) addEventListener(n, e => { if(e.repeat) return; input.push(['key', e.key, down, down && e.key.length === 1 ? e.key : '']); e.preventDefault(); });
+window.padButton = (n, down, name) => input.push(['button', n, down, name]);   // called by the app
+window.padAxis = (n, v, name) => input.push(['axis', n, v, name]);
+window.goBack = () => { input.push(['key','Back',true,'']); input.push(['key','Back',false,'']); };
+addEventListener('resize', fit);
+document.addEventListener('visibilitychange', () => { if(!audio) return; if(document.hidden) audio.suspend(); else audio.resume(); });
+
+const say = t => { const m = document.getElementById('msg'); if(m) m.textContent = t; };
+function fail(e){ console.error(e); let w = document.getElementById('wait'); if(!w){ w = document.createElement('div'); w.id = 'wait'; w.style.background = '#0c041c'; w.innerHTML = '<b>Oh no!</b><span id="msg"></span>'; document.body.append(w); }
+  say('The game hit a problem. Try updating "Android System WebView" in the Play Store. (' + String(e.message||e).trim().split('\n').pop().slice(0,200) + ')'); }
+async function start(){
+  const list = await (await fetch('game/files.json')).json();
+  const py = await loadPyodide({indexURL:'pyodide/'});
+  say('Starting the engines...');
+  const hidden = document.createElement('canvas'); hidden.id = 'canvas'; hidden.style.display = 'none'; document.body.append(hidden);
+  py.canvas.setCanvas2D(hidden);   // pygame needs a window; the picture itself goes to the visible canvas
+  await py.loadPackage('pygame-ce');
+  py.FS.mkdirTree('/game'); py.FS.mkdirTree('/app');
+  for(const [files, from, to] of [[list.game, 'game/', '/game/'], [list.app, 'game/', '/app/']])
+    for(const f of files) py.FS.writeFile(to+f, new Uint8Array(await (await fetch(from+f)).arrayBuffer()));
+  await py.runPythonAsync("import sys; sys.path.insert(0, '/app')\nimport loader\nawait loader.run()");
+}
+start().catch(fail);
+</script></body></html>

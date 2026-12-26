@@ -13,3 +13,9 @@ royal_scores.json
 royal_settings.json
 env/
 scores/
+
+# built apps and signing keys
+*.apk
+*.keystore
+__pycache__/
+out/
