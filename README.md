@@ -182,6 +182,10 @@ gamescope -w 1280 -h 720 -W 1920 -H 1080 -F fsr -f -- ~/.local/bin/royalrescue
 
 ## Top scores
 
+| High score list | Initials with a controller |
+|---|---|
+| ![High score list](media/highscores.png) | ![Initials](media/initials.png) |
+
 The top ten are saved automatically while you play, in `scores/royal_top_scores.json` inside the game's folder. On Linux that is `~/.local/share/RoyalRescue/scores/` after using `install.sh`.
 
 The list shows after every game over. To look at it any time, open **Settings** and choose **High scores** (**H**).
