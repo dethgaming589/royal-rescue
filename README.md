@@ -59,7 +59,7 @@ Fly from galaxy to galaxy, land on planets and free the captured princesses. Bea
 | `intro_video.dat` | Title screen footage |
 | `install.sh` | Builds the game and adds it to your Linux app launcher |
 | `.github/workflows/build.yml` | Builds the Windows, Linux and Android versions |
-| `mobile/` | The Android app and its build script |
+| `android/` | Android build settings |
 | `media/` | Screenshots and the video preview |
 
 ## Install on Linux
@@ -134,15 +134,9 @@ python royal_rescue.py
 
 ## On an Android phone
 
-Get **RoyalRescue.apk** from the [latest release](https://github.com/dethgaming589/royal-rescue/releases/latest), with no GitHub account needed. For the newest untested build, open the latest run under **Actions** and, under **Artifacts**, download **RoyalRescue.apk**.
+Get **RoyalRescue.apk** from the [latest release](https://github.com/dethgaming589/royal-rescue/releases/latest), with no GitHub account needed. For the newest untested build, see below.
 
-**New Android app (version 2.0).** It is a full-screen web view that runs the game's Python with Pyodide, so it needs no internet. It is in `mobile/`, and Releases published before it still have the older app.
-
-- It installs as a new app, so remove the old one yourself. Saved games do not carry over.
-- Turn the phone upright or sideways: the game fits the whole screen either way (auto-rotate must be on).
-- Tap menus directly, or use the buttons on the glass. Controllers work too.
-- Action can run slower than on a computer. It needs Android 7 or newer and an up-to-date Android System WebView.
-- Playing your own music files is not available on Android.
+Open the latest run under **Actions** and, under **Artifacts**, download **RoyalRescue.apk**. It is the app itself, with no zip to open. If an older copy is installed, uninstall it first, because each build is signed differently. Turn the phone upright or sideways: the game fits the whole screen either way (your phone's auto-rotate must be on). Tap menus directly, or use the buttons on the glass.
 
 ![The game on an Android phone, upright and sideways](media/phone.png)
 

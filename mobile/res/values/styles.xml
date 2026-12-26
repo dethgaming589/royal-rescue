@@ -1,6 +1,0 @@
-<resources>
-    <style name="Game" parent="@android:style/Theme.NoTitleBar.Fullscreen">
-        <item name="android:windowBackground">@color/ink</item>
-    </style>
-    <color name="ink">#0c041c</color>
-</resources>

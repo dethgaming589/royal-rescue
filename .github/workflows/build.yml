@@ -40,20 +40,19 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      # the app is a web view running the game with Pyodide; see mobile/build_apk.sh
-      - run: sudo apt-get update && sudo apt-get install -y aapt zipalign apksigner dalvik-exchange libandroid-23-java
-      - run: pip install pygame-ce
-      # with the KEYSTORE_BASE64 and KEYSTORE_PASSWORD secrets set, every build is signed with your key
-      - env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: |
-          if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/key.keystore"
-            export KEYSTORE="$RUNNER_TEMP/key.keystore" KEYPASS="$KEYSTORE_PASSWORD"
-          fi
-          sh mobile/build_apk.sh
-          mv mobile/RoyalRescue.apk .
+      - run: |
+          mkdir apk
+          cp royal_rescue.py apk/main.py
+          cp intro_video.dat icon.png apk/
+          cp android/buildozer.spec apk/
+          # make the music and sounds now, so the phone does not have to at every start
+          pip install pygame-ce
+          python3 android/bake_audio.py royal_rescue.py apk/audio.dat
+          cp -r android/p4a-recipes apk/
+          chmod -R 777 apk
+          docker run --rm --volume "$PWD/apk":/home/user/hostcwd --volume "$PWD/android/build_apk.py":/home/user/build_apk.py:ro --entrypoint python3 kivy/buildozer /home/user/build_apk.py android debug
+      # one file with a plain name, downloaded as it is instead of inside a zip
+      - run: cp apk/bin/*.apk RoyalRescue.apk
       - uses: actions/upload-artifact@v7
         with:
           path: RoyalRescue.apk
