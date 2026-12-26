@@ -36,7 +36,7 @@ Fly from galaxy to galaxy, land on planets and free the captured princesses. Bea
 
 - A status box that counts the princesses aboard
 - A holographic star map on the dashboard showing the current constellation
-- Die in a void or a dark hole and the run is over: your save is erased and you start again at level 1
+- Die in a void or a dark hole and you get an arcade-style game over: your save is erased and you start again at level 1
 - Seventy princesses to rescue, each with her own look
 - 39 playable characters, each with one of four special moves
 - Original dubstep, rock and techno loops, with a song picker in Settings
@@ -183,6 +183,8 @@ gamescope -w 1280 -h 720 -W 1920 -H 1080 -F fsr -f -- ~/.local/bin/royalrescue
 ## Top scores
 
 The top ten are saved automatically while you play, in `scores/royal_top_scores.json` inside the game's folder. On Linux that is `~/.local/share/RoyalRescue/scores/` after using `install.sh`.
+
+When a run makes the top ten, you put in three initials, arcade style. Up and down change the letter, left and right move, and a keyboard can simply type them. Scores without initials show `player_name` from the settings file (`dethdatgamer`).
 
 ## How to remove
 
