@@ -2,6 +2,8 @@
 
 **Rated 18+ (adults only).** The game asks your age the first time you open it.
 
+<img src="media/age-check.png" alt="The age check" width="240">
+
 A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python with pygame.
 
 ![Gameplay preview](media/preview.gif)
@@ -133,6 +135,8 @@ python royal_rescue.py
 ## On an Android phone
 
 Download the APK from the latest run under **Actions**, under **Artifacts**. If an older copy is installed, uninstall it first, because each build is signed differently. Turn the phone upright or sideways: the game fits the whole screen either way (your phone's auto-rotate must be on). Tap menus directly, or use the buttons on the glass.
+
+![The game on an Android phone, upright and sideways](media/phone.png)
 
 ## Mouse and custom controls
 
