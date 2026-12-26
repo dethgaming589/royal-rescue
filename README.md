@@ -226,6 +226,10 @@ Seventy to rescue, each with her own mix of hair, gown and colors. A new one is 
 
 In Settings, open **My music** and pick **Choose a song**. Leave it on **Game picks**, stick to one style (dubstep, rock, techno or classic), or choose any single song.
 
+![The My music menu](media/music.png)
+
+Press **2** (**Next song**) in **My music** to skip ahead. It works with the game's songs and your own.
+
 Each game song plays for about a minute, then moves on to the next one. If you chose a single song, it plays again.
 
 The level music also changes when you reach a new level. To stop that, turn on **Keep song** (press **5** in **My music**): songs then change only when they end. Bosses and survival rounds still play their own music.
