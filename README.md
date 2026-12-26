@@ -196,3 +196,7 @@ Each push builds the game for Windows, Linux and Android. Open **Actions**, choo
 ## About the maker
 
 **dethdatgamer** is the person behind Deth Media. The game's code and art were made with help from an AI assistant (Claude).
+
+## Music
+
+- Original music made by the game, including dubstep, rock and techno loops, or play your own songs
