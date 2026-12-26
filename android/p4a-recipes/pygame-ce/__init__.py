@@ -1,6 +1,6 @@
 """python-for-android only ships old pygame 2.1, so this builds the newer pygame-ce."""
-from os import remove
-from os.path import exists, join
+import re
+from os.path import join
 
 from pythonforandroid.logger import info, shprint
 from pythonforandroid.recipe import CompiledComponentsPythonRecipe
@@ -21,9 +21,17 @@ class PygameCERecipe(CompiledComponentsPythonRecipe):
     def prebuild_arch(self, arch):
         super().prebuild_arch(arch)
         with current_directory(self.get_build_dir(arch.arch)):
-            # without this file pip uses setup.py, which knows how to build for Android
-            if exists("pyproject.toml"):
-                remove("pyproject.toml")
+            # pip would build with meson; setup.py is what knows how to build for Android.
+            # The file must stay: pygame-ce reads its version number from it.
+            with open("pyproject.toml") as file:
+                project = file.read()
+            project, found = re.subn(
+                r"(?ms)^\[build-system\]\n.*?(?=^\[)",
+                '[build-system]\nrequires = ["setuptools"]\nbuild-backend = "setuptools.build_meta:__legacy__"\n\n',
+                project)
+            assert found == 1, "pyproject.toml has changed"
+            with open("pyproject.toml", "w") as file:
+                file.write(project)
 
             with open(join("buildconfig", "Setup.Android.SDL2.in")) as file:
                 template = file.read()
