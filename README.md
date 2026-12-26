@@ -6,27 +6,44 @@ A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python 
 
 [Watch the full video](media/preview.mp4) (no sound)
 
+| Princess rescue | Caverns | Studio splash |
+|---|---|---|
+| ![Princess rescue](media/rescue.png) | ![Caverns](media/caverns.png) | ![Studio splash](media/splash.png) |
+
+| Cockpit | Boss fight | The void |
+|---|---|---|
+| ![Cockpit](media/cockpit.png) | ![Boss fight](media/boss.png) | ![The void](media/void.png) |
+
+| Crystal Swarm | Survival | Hangar |
+|---|---|---|
+| ![Crystal Swarm](media/swarm.png) | ![Survival](media/survival.png) | ![Hangar](media/hangar.png) |
+
+### 19 playable characters
+
+![The playable characters](media/characters.png)
+
+### 50 princesses
+
+![The fifty princesses](media/princesses.png)
+
+### Skill tree
+
+<img src="media/skills.png" alt="Skill tree" width="300">
+
 ## About the game
 
 Fly from galaxy to galaxy, land on planets and free the captured princesses. Beat the boss of a side-scrolling cavern, open her crystal cage and fly her home, where the two of you share a slow dance by lamplight.
 
 - A status box that counts the princesses aboard
-- Cockpit battles, bosses, abilities and a skill tree
+- Fifty princesses to rescue, each with her own look
+- 19 playable characters, each with one of four special moves
+- Original dubstep, rock and techno loops, with a song picker in Settings
+- Bigger magazines and faster reloads from the trade ship
+- Controller button pictures in the cockpit and on-screen prompts
+- Cockpit battles, bosses, abilities and a 42-skill tree
 - Wormholes, dark holes and voids
 - Top-down adventures and side-scrolling caverns
 - Keyboard, controller and touch controls
-
-| Princess rescue | Caverns | Studio splash |
-|---|---|---|
-| ![Princess rescue](media/rescue.png) | ![Caverns](media/caverns.png) | ![Deth Media splash](media/splash.png) |
-
-| Cockpit | Boss fight | The void |
-|---|---|---|
-| ![Cockpit](media/cockpit.png) | ![Boss fight](media/boss.png) | ![The void monster](media/void.png) |
-
-| Crystal Swarm | Survival |
-|---|---|
-| ![Crystal Swarm](media/swarm.png) | ![Survival](media/survival.png) |
 
 ## What is in this repository
 
