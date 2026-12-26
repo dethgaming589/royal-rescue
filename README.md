@@ -203,7 +203,7 @@ Each push builds the game for Windows, Linux and Android. Open **Actions**, choo
 
 ## The princesses
 
-Six to rescue, each with her own look: Vesper, Marigold, Nyra, Sunniva, Odessa and Calliope. A new one is waiting after each rescue, and then they come round again.
+Thirty to rescue, each with her own mix of hair, gown and colors. A new one is waiting after each rescue, and after the thirtieth they come round again.
 
 ## Choosing the music
 

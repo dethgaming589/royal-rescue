@@ -2716,8 +2716,8 @@ def music_menu():
                          lit=pad_in_use() and row == choice)
         folder = settings["music_folder"]
         write("Folder:", 390, (170, 190, 230), small)
-        for row in range(0, len(folder), 52):
-            write_path(folder[row:row + 52], 418 + row // 52 * 30)
+        for row in range(0, len(folder), 34):
+            write_path(folder[row:row + 34], 418 + row // 34 * 30)
         count = len(song_list())
         if not settings["music"]:
             status = "Music is turned off in Settings"
@@ -4057,7 +4057,7 @@ PRINCESS = [  # our own design: a grown-up princess with violet hair and a teal 
 CROWN = ["y...y...y", "yy.yyy.yy", "yyyyyyyyy", "yryybyyry", "yyyyyyyyy"]
 
 
-# five more grown-up princesses, each with her own hair, gown and colors
+# more grown-up princesses: their hair and gowns are the parts the others are mixed from
 MARIGOLD = [  # big cloud of curls, sunburst circlet, flared coral gown
     "....hhhhhhh....", "..hhhhygyhhhh..", ".hhhhyyyyyhhhh.", ".hhhsssssssdhh.", ".hhsksssssksdh.",
     ".hhssssssssddh.", "..hhsssrrsddh..", "...hhhsssdhh...", "......sss......", "...gg.ttt.gg...",
@@ -4090,19 +4090,73 @@ CALLIOPE = [  # high bun with a comb, wide layered rose gown
 ]
 
 
-def gown(h, d, s, t, u, l, g=(255, 220, 120)):
-    return {"y": (255, 210, 70), "h": h, "d": d, "s": s, "k": (52, 36, 70), "r": (214, 72, 104),
-            "t": t, "u": u, "l": l, "g": g}
-
-
-PRINCESSES = [  # name, picture, colors
-    ("Vesper", PRINCESS, gown((150, 90, 200), (105, 60, 150), (236, 180, 136), (60, 190, 180), (40, 130, 140), (150, 240, 225))),
-    ("Marigold", MARIGOLD, gown((74, 42, 36), (48, 28, 28), (150, 98, 68), (255, 120, 90), (196, 74, 66), (255, 186, 150))),
-    ("Nyra", NYRA, gown((34, 30, 54), (22, 20, 38), (245, 206, 170), (62, 70, 160), (40, 46, 112), (210, 220, 255))),
-    ("Sunniva", SUNNIVA, gown((236, 192, 84), (184, 132, 52), (250, 214, 184), (96, 170, 80), (60, 120, 62), (186, 232, 140))),
-    ("Odessa", ODESSA, gown((214, 220, 236), (150, 158, 190), (186, 128, 92), (176, 46, 62), (120, 30, 50), (255, 120, 120))),
-    ("Calliope", CALLIOPE, gown((190, 78, 50), (134, 50, 38), (228, 170, 128), (232, 106, 170), (170, 66, 130), (255, 186, 220))),
+# ---- thirty princesses: eight hairstyles and eight gowns, mixed, each with her own colors ----
+HEADS = [art[:9] for art in (PRINCESS, MARIGOLD, NYRA, SUNNIVA, ODESSA, CALLIOPE)] + [
+    ["...............", "......yyy......", ".hhh.hhhhh.hhh.", "hhhhhhhhhhhhhhh", "hhhhsssssssdhhh",
+     ".hhhsksssksdhh.", "...hsssssssd...", "....ssrrrss....", "......sss......"],  # two puffs
+    ["...............", "....yyyyy......", "...hhhhhhhh....", "..hhhhhhhhhh...", "..hhsssssdhhh..",
+     "..hsksssksdhhh.", "..hsssssssd.hh.", "...ssrrrss..hh.", "......sss...hh."],  # side tail
 ]
+# hair that falls below the chin, painted only where the gown leaves room
+TAILS = [["..hh.......dh..", "..h.........d.."], [], ["...hh.....dd...", "...hh.....dd...", "...h.......d..."],
+         ["..hd.......hd..", "..dh.......dh..", "..hd.......hd..", "..dh.......dh.."], [], [],
+         [], ["............hh.", "............hd.", ".............d."]]
+BODIES = [[row.replace("h", ".").replace("d", ".") for row in art[9:]]
+          for art in (PRINCESS, MARIGOLD, NYRA, SUNNIVA, ODESSA, CALLIOPE)] + [
+    ["..uu.ggggg.uu..", "..uu.ttltt.uu..", ".uu.sttttts.uu.", ".uu..ggggg..uu.", ".uu.tttltuu.uu.",
+     ".uuttttltttuuu.", ".uuttttltttuuu.", "uuugggggggggguu"],  # caped gown
+    ["...ss.ttt.ss...", "...s.ttttg.s...", "...s.tttgt.s...", ".....ttgtt.....", "....ttgtttu....",
+     "...ttgtttttu...", "..lgllllllllu..", "..lllllllllll.."],  # sash and ball gown
+]
+
+
+def gown(head, body, hair, skin, dress):
+    """One princess: her picture and colors."""
+    top, low = HEADS[head], [list(row) for row in BODIES[body]]
+    for y, tail in enumerate(TAILS[head]):
+        for x, letter in enumerate(tail):
+            if letter != "." and x < len(low[y]) and low[y][x] == ".":
+                low[y][x] = letter
+    colors = {"y": (255, 210, 70), "h": hair, "d": shade_of(hair, 0.7), "s": skin, "k": (52, 36, 70),
+              "r": (214, 72, 104), "t": dress, "u": shade_of(dress, 0.7),
+              "l": tuple(c + (255 - c) // 2 for c in dress), "g": (255, 220, 120)}
+    return top + ["".join(row) for row in low], colors
+
+
+PORCELAIN, PEACH, TAN, OLIVE, BROWN, DEEP = ((250, 214, 184), (236, 180, 136), (206, 148, 102),
+                                             (186, 128, 92), (150, 98, 68), (104, 68, 50))
+PRINCESSES = [(name,) + gown(head, body, hair, skin, dress) for name, head, body, hair, skin, dress in (
+    ("Vesper", 0, 0, (150, 90, 200), PEACH, (60, 190, 180)),
+    ("Marigold", 1, 1, (74, 42, 36), BROWN, (255, 120, 90)),
+    ("Nyra", 2, 2, (34, 30, 54), PORCELAIN, (62, 70, 160)),
+    ("Sunniva", 3, 3, (236, 192, 84), PORCELAIN, (96, 170, 80)),
+    ("Odessa", 4, 4, (214, 220, 236), OLIVE, (176, 46, 62)),
+    ("Calliope", 5, 5, (190, 78, 50), PEACH, (232, 106, 170)),
+    ("Liora", 6, 6, (46, 32, 34), DEEP, (240, 190, 60)),
+    ("Kaida", 7, 7, (30, 28, 44), TAN, (200, 50, 60)),
+    ("Soraya", 0, 7, (40, 30, 30), OLIVE, (40, 130, 110)),
+    ("Elowen", 3, 6, (170, 100, 60), PEACH, (90, 140, 200)),
+    ("Ottilie", 5, 0, (240, 214, 130), PORCELAIN, (150, 110, 210)),
+    ("Zuri", 6, 1, (30, 24, 30), DEEP, (60, 200, 130)),
+    ("Mirela", 2, 5, (120, 60, 40), TAN, (120, 60, 180)),
+    ("Thessaly", 7, 2, (60, 150, 190), PEACH, (110, 40, 90)),
+    ("Anwen", 1, 3, (200, 90, 46), PORCELAIN, (60, 110, 80)),
+    ("Isaura", 4, 6, (60, 44, 60), BROWN, (230, 240, 255)),
+    ("Veda", 3, 2, (28, 26, 38), BROWN, (220, 90, 40)),
+    ("Ravenna", 2, 4, (44, 40, 60), PORCELAIN, (90, 30, 50)),
+    ("Solenne", 0, 5, (250, 230, 170), PEACH, (250, 170, 60)),
+    ("Amara", 1, 6, (52, 30, 28), DEEP, (130, 80, 220)),
+    ("Brisa", 7, 3, (220, 170, 90), TAN, (50, 170, 210)),
+    ("Corvina", 4, 7, (110, 70, 160), PORCELAIN, (50, 50, 70)),
+    ("Delphine", 5, 2, (150, 110, 80), PEACH, (40, 120, 180)),
+    ("Ysolde", 3, 0, (226, 120, 70), PORCELAIN, (110, 180, 140)),
+    ("Noemi", 6, 4, (96, 56, 36), OLIVE, (40, 90, 170)),
+    ("Imara", 1, 7, (236, 232, 244), BROWN, (30, 160, 150)),
+    ("Saskia", 7, 0, (180, 60, 90), PEACH, (240, 140, 160)),
+    ("Oriel", 6, 5, (240, 130, 180), TAN, (120, 200, 230)),
+    ("Tamsin", 2, 1, (130, 82, 48), OLIVE, (180, 200, 70)),
+    ("Zephyrine", 0, 6, (120, 220, 200), DEEP, (240, 100, 130)),
+)]
 
 
 def princess_number():
