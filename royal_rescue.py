@@ -4091,23 +4091,32 @@ CALLIOPE = [  # high bun with a comb, wide layered rose gown
 ]
 
 
-# ---- thirty princesses: eight hairstyles and eight gowns, mixed, each with her own colors ----
+# ---- fifty princesses: ten hairstyles and ten gowns, mixed, each with her own colors ----
 HEADS = [art[:9] for art in (PRINCESS, MARIGOLD, NYRA, SUNNIVA, ODESSA, CALLIOPE)] + [
     ["...............", "......yyy......", ".hhh.hhhhh.hhh.", "hhhhhhhhhhhhhhh", "hhhhsssssssdhhh",
      ".hhhsksssksdhh.", "...hsssssssd...", "....ssrrrss....", "......sss......"],  # two puffs
     ["...............", "....yyyyy......", "...hhhhhhhh....", "..hhhhhhhhhh...", "..hhsssssdhhh..",
      "..hsksssksdhhh.", "..hsssssssd.hh.", "...ssrrrss..hh.", "......sss...hh."],  # side tail
+    ["......wwwww....", ".....wyyyyyw...", "....wwwwwwwww..", "...whhhhhhhhw..", "..wwhsssssdhww.",
+     "..wwsksssksdww.", "..wwsssssssdww.", "..ww.ssrrrs.ww.", "..ww..sss...ww."],  # bride's veil
+    [".......hhh.....", ".......ohh.....", "....yyoyyhh....", "...hhhhhhhhhh..", "...hhsssssdhh..",
+     "...hsksssksdh..", "...hsssssssd...", "....ssrrrss....", "......sss......"],  # high ponytail
 ]
 # hair that falls below the chin, painted only where the gown leaves room
 TAILS = [["..hh.......dh..", "..h.........d.."], [], ["...hh.....dd...", "...hh.....dd...", "...h.......d..."],
          ["..hd.......hd..", "..dh.......dh..", "..hd.......hd..", "..dh.......dh.."], [], [],
-         [], ["............hh.", "............hd.", ".............d."]]
+         [], ["............hh.", "............hd.", ".............d."],
+         ["..ww.......ww..", "..ww.......ww..", "..w.........w..", "..w.........w.."], ["............h.."]]
 BODIES = [[row.replace("h", ".").replace("d", ".") for row in art[9:]]
           for art in (PRINCESS, MARIGOLD, NYRA, SUNNIVA, ODESSA, CALLIOPE)] + [
     ["..uu.ggggg.uu..", "..uu.ttltt.uu..", ".uu.sttttts.uu.", ".uu..ggggg..uu.", ".uu.tttltuu.uu.",
      ".uuttttltttuuu.", ".uuttttltttuuu.", "uuugggggggggguu"],  # caped gown
     ["...ss.ttt.ss...", "...s.ttttg.s...", "...s.tttgt.s...", ".....ttgtt.....", "....ttgtttu....",
      "...ttgtttttu...", "..lgllllllllu..", "..lllllllllll.."],  # sash and ball gown
+    ["..lll.ttt.lll..", "..ls.ttttt.sl..", "...s.lllll.s...", ".....ggggg.....", "....ttlllut....",
+     "...tttlllutt...", "..ttttlllutuu..", "..tttggggguuu.."],  # puffed sleeves and apron front
+    ["...ss.ggg.ss...", "...s.tgggt.s...", "...s.tttttu....", "....gggggggg...", "....tt.ltuu....",
+     "...tt..l..uu...", "...tt.....uu...", "...kk.....kk..."],  # split riding coat
 ]
 
 
@@ -4120,7 +4129,7 @@ def gown(head, body, hair, skin, dress):
                 low[y][x] = letter
     colors = {"y": (255, 210, 70), "h": hair, "d": shade_of(hair, 0.7), "s": skin, "k": (52, 36, 70),
               "r": (214, 72, 104), "t": dress, "u": shade_of(dress, 0.7),
-              "l": tuple(c + (255 - c) // 2 for c in dress), "g": (255, 220, 120)}
+              "l": tuple(c + (255 - c) // 2 for c in dress), "g": (255, 220, 120), "w": (240, 244, 255), "o": (255, 120, 150)}
     return top + ["".join(row) for row in low], colors
 
 
@@ -4157,6 +4166,26 @@ PRINCESSES = [(name,) + gown(head, body, hair, skin, dress) for name, head, body
     ("Oriel", 6, 5, (240, 130, 180), TAN, (120, 200, 230)),
     ("Tamsin", 2, 1, (130, 82, 48), OLIVE, (180, 200, 70)),
     ("Zephyrine", 0, 6, (120, 220, 200), DEEP, (240, 100, 130)),
+    ("Aurelia", 8, 0, (210, 160, 70), PEACH, (250, 250, 255)),
+    ("Meridith", 9, 8, (140, 40, 50), PORCELAIN, (70, 130, 90)),
+    ("Nalani", 1, 9, (36, 28, 30), TAN, (230, 80, 160)),
+    ("Perpetua", 2, 8, (90, 90, 110), OLIVE, (150, 60, 60)),
+    ("Xanthe", 9, 9, (250, 220, 90), PEACH, (90, 60, 170)),
+    ("Briseis", 3, 8, (70, 44, 34), BROWN, (240, 160, 50)),
+    ("Ondine", 8, 2, (60, 120, 200), PORCELAIN, (60, 180, 200)),
+    ("Sabeline", 5, 8, (44, 34, 50), DEEP, (100, 170, 240)),
+    ("Isolt", 7, 9, (230, 230, 240), PEACH, (40, 140, 90)),
+    ("Rosalba", 4, 8, (232, 130, 150), TAN, (200, 60, 90)),
+    ("Ingrith", 9, 3, (252, 236, 180), PORCELAIN, (60, 100, 190)),
+    ("Tahira", 8, 5, (30, 26, 40), OLIVE, (250, 190, 210)),
+    ("Lisette", 0, 8, (120, 70, 40), PEACH, (240, 120, 80)),
+    ("Zenobia", 6, 9, (110, 50, 130), BROWN, (220, 180, 50)),
+    ("Ysabet", 9, 1, (60, 40, 30), TAN, (80, 200, 190)),
+    ("Coralie", 3, 9, (240, 110, 90), PEACH, (30, 100, 130)),
+    ("Morwenna", 8, 7, (26, 30, 40), PORCELAIN, (110, 40, 110)),
+    ("Adaeze", 5, 9, (34, 24, 26), DEEP, (60, 190, 120)),
+    ("Sigrun", 4, 3, (190, 200, 214), PEACH, (80, 70, 130)),
+    ("Estrella", 9, 6, (50, 30, 60), OLIVE, (230, 60, 80)),
 )]
 
 

@@ -203,7 +203,7 @@ Each push builds the game for Windows, Linux and Android. Open **Actions**, choo
 
 ## The princesses
 
-Thirty to rescue, each with her own mix of hair, gown and colors. A new one is waiting after each rescue, and after the thirtieth they come round again.
+Fifty to rescue, each with her own mix of hair, gown and colors. A new one is waiting after each rescue, and after the fiftieth they come round again.
 
 ## Choosing the music
 
