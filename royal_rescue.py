@@ -1273,7 +1273,7 @@ try:
 except (OSError, pygame.error):
     pygame.display.set_icon(make_icon(64))
 open_window()
-pygame.display.set_caption("Void Squadron: Royal Rescue")
+pygame.display.set_caption("Royal Rescue")
 clock = pygame.time.Clock()
 font = ToonFont(None, 36)
 title_font = ToonFont(None, 60)

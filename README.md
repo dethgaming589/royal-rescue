@@ -1,6 +1,6 @@
 # Royal Rescue
 
-A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python with pygame. It is a spin-off of Void Squadron.
+A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python with pygame.
 
 ![Gameplay preview](media/preview.gif)
 
