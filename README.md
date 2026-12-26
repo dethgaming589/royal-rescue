@@ -18,13 +18,13 @@ A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python 
 |---|---|---|
 | ![Crystal Swarm](media/swarm.png) | ![Survival](media/survival.png) | ![Hangar](media/hangar.png) |
 
-### 19 playable characters
+### 39 playable characters
 
 ![The playable characters](media/characters.png)
 
-### 50 princesses
+### 70 princesses
 
-![The fifty princesses](media/princesses.png)
+![The seventy princesses](media/princesses.png)
 
 ### Skill tree
 
@@ -35,12 +35,12 @@ A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python 
 Fly from galaxy to galaxy, land on planets and free the captured princesses. Beat the boss of a side-scrolling cavern, open her crystal cage and fly her home, where the two of you share a slow dance by lamplight.
 
 - A status box that counts the princesses aboard
-- Fifty princesses to rescue, each with her own look
-- 19 playable characters, each with one of four special moves
+- Seventy princesses to rescue, each with her own look
+- 39 playable characters, each with one of four special moves
 - Original dubstep, rock and techno loops, with a song picker in Settings
 - Bigger magazines and faster reloads from the trade ship
 - Controller button pictures in the cockpit and on-screen prompts
-- Cockpit battles, bosses, abilities and a 42-skill tree
+- Cockpit battles, bosses, abilities and a 72-skill tree
 - Wormholes, dark holes and voids
 - Top-down adventures and side-scrolling caverns
 - Keyboard, controller and touch controls
@@ -220,7 +220,7 @@ Each push builds the game for Windows, Linux and Android. Open **Actions**, choo
 
 ## The princesses
 
-Fifty to rescue, each with her own mix of hair, gown and colors. A new one is waiting after each rescue, and after the fiftieth they come round again.
+Seventy to rescue, each with her own mix of hair, gown and colors. A new one is waiting after each rescue, and after the fiftieth they come round again.
 
 ## Choosing the music
 
