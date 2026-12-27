@@ -81,7 +81,7 @@ jobs:
         run: |
           (cd windows && zip -r ../RoyalRescue-windows.zip .)
           cat > notes.md <<'NOTES'
-          **Rated 18+ (adults only).** Royal Rescue is a pixel-art space adventure by dethdatgamer (Deth Media).
+          **Rated 18+ (adults only).** Royal Rescue is a pixel-art space adventure by Jarron Person (Deth Media).
 
           **Windows:** download RoyalRescue-windows.zip, choose Extract All, then run RoyalRescue.exe. Keep intro_video.dat beside it.
 

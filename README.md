@@ -4,7 +4,7 @@
 
 <img src="media/age-check.png" alt="The age check" width="240">
 
-A pixel-art space adventure by **dethdatgamer** (Deth Media), written in Python with pygame.
+A pixel-art space adventure by **Jarron Person** (Deth Media), written in Python with pygame.
 
 ![Gameplay preview](media/preview.gif)
 
@@ -251,7 +251,7 @@ Each push builds the game for Windows, Linux and Android. Open **Actions**, choo
 
 ## About the maker
 
-**dethdatgamer** is the person behind Deth Media. The game's code and art were made with help from an AI assistant (Claude).
+**Jarron Person** is the person behind Deth Media. The game's code and art were made with help from an AI assistant (Claude).
 
 ## Music
 
