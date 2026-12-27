@@ -2256,12 +2256,6 @@ def claim_score(score):
     return ladder, place
 
 
-def creator_line(y):
-    """The maker's credit, centered at the top of the game over screens."""
-    label = ToonFont(None, 26).render("Game created by Jarron Person", True, (170, 255, 255))
-    screen.blit(label, label.get_rect(center=(WIDTH // 2, y)))
-
-
 def arcade_game_over(where, score):
     """Arcade-style death: GAME OVER drops in a letter at a time and flashes."""
     big = ToonFont(None, 96)
@@ -2289,7 +2283,6 @@ def arcade_game_over(where, score):
             message_line("Back to level 1", 560)
         for y in range(0, HEIGHT, 6):  # the lines of an old arcade screen
             screen.fill((0, 0, 0), (0, y, WIDTH, 2))
-        creator_line(30)  # after the scan lines, so it stays easy to read
         pygame.display.flip()
         clock.tick(60)
 
@@ -6447,7 +6440,6 @@ def draw_ladder(ladder, my_place, score, button=""):
     if score is None:
         write("High scores", title_font, PINK, center=(WIDTH // 2, 65))
     else:
-        creator_line(14)
         write("Game over!", title_font, PINK, center=(WIDTH // 2, 55))
         write(f"Your score: {score}    Level: {level_of(score)}", font, (255, 255, 255), center=(WIDTH // 2, 92))
     write("Top scores", font, MINT, center=(WIDTH // 2, 135))
