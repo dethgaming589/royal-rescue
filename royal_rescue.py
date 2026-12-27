@@ -7009,8 +7009,8 @@ def splash():
     sfx("missile")
     began = pygame.time.get_ticks()
     t = -1
-    while t < 419:  # seven seconds; on a phone half that, however slowly it draws
-        t = min(419, (pygame.time.get_ticks() - began) * 120 // 1000) if ON_PHONE else t + 1
+    while t < 419:  # seven seconds; on a phone under two, however slowly it draws
+        t = min(419, (pygame.time.get_ticks() - began) * 240 // 1000) if ON_PHONE else t + 1
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return False

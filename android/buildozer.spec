@@ -16,6 +16,9 @@ orientation = portrait, landscape, portrait-reverse, landscape-reverse
 android.display_cutout = shortEdges
 fullscreen = 1
 icon.filename = %(source.dir)s/icon.png
+# show our own icon while the app opens
+presplash.filename = %(source.dir)s/icon.png
+android.presplash_color = #0C041C
 android.api = 36
 android.archs = arm64-v8a, armeabi-v7a
 p4a.bootstrap = sdl2
