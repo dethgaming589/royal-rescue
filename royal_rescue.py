@@ -167,6 +167,16 @@ class ToonFont(pygame.font.Font):
         return text_cache[key]
 
 
+toon_fonts = {}
+
+
+def toon_font(size):
+    """The game font at one size, loaded once: loading it again for every frame is slow on a phone."""
+    if size not in toon_fonts:
+        toon_fonts[size] = ToonFont(None, size)
+    return toon_fonts[size]
+
+
 def toon_eyes(x, y, gap, size):
     """A pair of cartoon eyes that look a little downward."""
     for side in (-1, 1):
@@ -275,7 +285,7 @@ def draw_badge(art, icon, h):
         elif name == "Triangle":
             plain["polygon"](art, color, [(x, y - r * 1.3), (x + r * 1.25, y + r), (x - r * 1.25, y + r)], line)
         else:
-            mark = ToonFont(None, int(tall * 1.15)).render(name, True, color)
+            mark = toon_font(int(tall * 1.15)).render(name, True, color)
             put_centered(art, mark, spot)
         return 7 + tall
     # keycaps are light; shoulder and menu buttons on a controller are dark
@@ -344,10 +354,10 @@ def glass_button(rect, label, color, surface=None, icon="", lit=False, size=30):
                 art.blit(mark, mark.get_rect(center=badge.center))
             left = badge.right
         if label:
-            text = ToonFont(None, size).render(label, True, (255, 255, 255))
+            text = toon_font(size).render(label, True, (255, 255, 255))
             room = w - left - 14
             if text.get_width() > room:
-                text = ToonFont(None, 22).render(label, True, (255, 255, 255))  # the narrower letters
+                text = toon_font(22).render(label, True, (255, 255, 255))  # the narrower letters
             words.append(art.blit(text, text.get_rect(center=((left + w) // 2, h // 2))))
         button_cache[key] = art, words
     art, words = button_cache[key]
@@ -1019,7 +1029,7 @@ def controls_menu():
         glass_button(spots[-1], "Back", PINK, lit=choice == len(spots) - 1, size=28)
         for row, line in enumerate([f"Click a line, or highlight it and press {tok('ENTER')}",
                                     f"{arrow_tok('Left')}{arrow_tok('Right')} keyboard or controller"]):
-            draw_words(line, (WIDTH // 2, 638 + row * 28), (180, 200, 240), ToonFont(None, 22), size=26)
+            draw_words(line, (WIDTH // 2, 638 + row * 28), (180, 200, 240), toon_font(22), size=26)
         show()
         clock.tick(30)
 
@@ -1449,7 +1459,7 @@ def settings_page():
                  f"P - Upscaler: {upscaler_name()}",
                  "H - High scores",
                  "Q - " + ("Quit? Unsaved run is lost" if leaving else "Back to desktop")]
-        small = ToonFont(None, 28)
+        small = toon_font(28)
         def write(line, y, color=(255, 255, 255), use=font):
             text = use.render(line, True, color)
             screen.blit(text, text.get_rect(center=(WIDTH // 2, y)))
@@ -1534,8 +1544,8 @@ except (OSError, pygame.error):
 open_window()
 pygame.display.set_caption("Royal Rescue")
 clock = pygame.time.Clock()
-font = ToonFont(None, 36)
-title_font = ToonFont(None, 60)
+font = toon_font(36)
+title_font = toon_font(60)
 
 # Physics settings - change these to change how the game feels
 BOUNCE = 0.6      # how much speed you keep after hitting a wall
@@ -2092,7 +2102,7 @@ def enter_initials(score, place):
     done_box = pygame.Rect(200, 525, 200, 56)
     small_boxes = [pygame.Rect(160 + i * 100, 205, 80, 92) for i in range(3)]  # above the virtual keyboard
     keys = pad_keys()
-    big = ToonFont(None, 90)
+    big = toon_font(90)
     fingers.clear()
 
     def turn(step):
@@ -2202,7 +2212,7 @@ def enter_initials(score, place):
                 screen.blit(label, label.get_rect(center=box.center))
             else:
                 screen.fill(SUN, (box.x + 16, box.bottom - 20, box.width - 32, 8))
-        small = ToonFont(None, 26)
+        small = toon_font(26)
         if virtual:
             for number, (what, rect) in enumerate(keys):
                 lit = number == cursor_key
@@ -2265,7 +2275,7 @@ def claim_score(score):
 
 def arcade_game_over(where, score):
     """Arcade-style death: GAME OVER drops in a letter at a time and flashes."""
-    big = ToonFont(None, 96)
+    big = toon_font(96)
     for t in range(210):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
@@ -2485,7 +2495,7 @@ def run_sleep(saved):
             screen.blit(dark, (0, 0))
             for i in range(3):  # sleepy letters floating up
                 k = ((t - 180) / 100 + i / 3) % 1
-                z = ToonFont(None, int(24 + k * 30)).render("Z", True, (190, 220, 255))
+                z = toon_font(int(24 + k * 30)).render("Z", True, (190, 220, 255))
                 z.set_alpha(int(255 * (1 - k)))
                 screen.blit(z, z.get_rect(center=(474 + math.sin(k * 7) * 16 - k * 60, 384 - k * 140)))
         if t > 200:
@@ -2534,7 +2544,7 @@ def draw_hangar():
                      or pygame.K_0 + int(key))
             glass_button((70, y - 18, WIDTH - 140, 36), text, tint, icon=button_icon(key, True), lit=row == 10, size=28)
         else:
-            label = (title_font if row == 0 else ToonFont(None, 26) if row == 9 else font).render(text, True, MINT if row == 0 else (255, 255, 255))
+            label = (title_font if row == 0 else toon_font(26) if row == 9 else font).render(text, True, MINT if row == 0 else (255, 255, 255))
             screen.blit(label, label.get_rect(center=(WIDTH // 2, y)))
     draw_ship(WIDTH // 2 - 80, 540)
     draw_explorer(WIDTH // 2 + 80, 540, (0, 1))
@@ -2987,7 +2997,7 @@ def song_picker():
             screen.blit(text, text.get_rect(center=(WIDTH // 2, y)))
 
         write("CHOOSE A SONG", 60)
-        small = ToonFont(None, 26)
+        small = toon_font(26)
         write(f"Playing: {song_title(settings['song'])}", 105, (170, 240, 120), small)
         for row, choice in enumerate(choices[top:top + rows]):
             here = top + row == spot
@@ -3084,7 +3094,7 @@ def type_folder():
     text = settings["music_folder"]
     pygame.key.start_text_input()
     real_get()  # throw away the key press that opened this screen
-    small = ToonFont(None, 26)
+    small = toon_font(26)
     while True:
         for event in real_get():
             if event.type == pygame.QUIT:
@@ -3191,7 +3201,7 @@ def music_menu():
                     play_music(wanted)
             save_settings()
         screen.fill((12, 14, 32))
-        small = ToonFont(None, 26)
+        small = toon_font(26)
         def write(line, y, color=(255, 255, 255), use=font):
             text = use.render(line, True, color)
             screen.blit(text, text.get_rect(center=(WIDTH // 2, y)))
@@ -3249,7 +3259,7 @@ PLANETS = [("Mercury", (150, 140, 130), 16), ("Venus", (230, 200, 130), 24), ("E
            ("Mars", (190, 90, 55), 20), ("Jupiter", (200, 160, 120), 50), ("Saturn", (215, 190, 130), 40),
            ("Uranus", (140, 210, 215), 32), ("Neptune", (70, 100, 210), 32)]
 GALAXIES = ["Milky Way", "Andromeda", "Triangulum", "Whirlpool", "Pinwheel", "Sombrero"]
-small_font = ToonFont(None, 20)
+small_font = toon_font(20)
 
 
 def sky_label(text, x, y, color=(170, 185, 215)):
@@ -3459,14 +3469,14 @@ def draw_cockpit():
     if rift["spot"] and not game_over:
         sx, sy, k = project(rift["spot"][0], rift["spot"][1], player_x)
         draw_void_rift(sx, sy, max(8, 75 * k), pygame.time.get_ticks() // 16)
-        button_prompt("UP", "to enter the void", (WIDTH // 2, 278), (130, 255, 225), ToonFont(None, 22))
-        risk = ToonFont(None, 24).render("Bonus battle - 3 hits ends your run", True, (255, 130, 150))
+        button_prompt("UP", "to enter the void", (WIDTH // 2, 278), (130, 255, 225), toon_font(22))
+        risk = toon_font(24).render("Bonus battle - 3 hits ends your run", True, (255, 130, 150))
         screen.blit(risk, risk.get_rect(center=(WIDTH // 2, 300)))
     if hole["spot"] and not game_over:
         sx, sy, k = project(hole["spot"][0], hole["spot"][1], player_x)
         draw_dark_hole(sx, sy, max(8, 75 * k), pygame.time.get_ticks() // 16)
-        button_prompt("UP", "to enter the dark hole", (WIDTH // 2, 278), (200, 160, 255), ToonFont(None, 22))
-        risk = ToonFont(None, 24).render("Bonus loot - dying ends your run", True, (255, 210, 120))
+        button_prompt("UP", "to enter the dark hole", (WIDTH // 2, 278), (200, 160, 255), toon_font(22))
+        risk = toon_font(24).render("Bonus loot - dying ends your run", True, (255, 210, 120))
         screen.blit(risk, risk.get_rect(center=(WIDTH // 2, 300)))
     if boss:
         sx, sy, k = project(boss["x"], boss["y"], player_x)
@@ -3475,7 +3485,7 @@ def draw_cockpit():
         screen.blit(pygame.transform.scale(art, size), pygame.Rect((0, 0), size).move(sx - size[0] // 2, sy - size[1] // 2))
         pygame.draw.rect(screen, (80, 30, 30), (110, 128, 280, 12))
         pygame.draw.rect(screen, (255, 70, 90), (110, 128, max(0, 280 * boss["health"] / boss["max"]), 12))
-        label = ToonFont(None, 24).render(boss["name"], True, boss["color"])
+        label = toon_font(24).render(boss["name"], True, boss["color"])
         screen.blit(label, label.get_rect(center=(250, 154)))
     else:
         for blob in sorted(blobs, key=lambda b: b["y"]):  # nearest drawn last
@@ -3562,7 +3572,7 @@ def draw_cockpit_frame():
     late_badges.clear()
     draw_cockpit_parts()
     for words, size, color, where in late_labels:
-        label = ToonFont(None, size).render(words, True, color)
+        label = toon_font(size).render(words, True, color)
         screen.blit(label, label.get_rect(center=where))
     for icon, where in late_badges:  # the key or controller button that works each one
         badge = pygame.Surface((80, 32), pygame.SRCALPHA)
@@ -3871,7 +3881,7 @@ def draw_tree(score):
             register((x - 92, y - 40, 184, 80), pygame.K_0 + number - first)
             glass_button((x - 92, y - 40, 184, 80), "", MINT if owned else AQUA if unlocked else (100, 90, 130),
                          lit=owned or (bool(pads) and number - first - 1 == tree_cursor))
-            small = ToonFont(None, 26).render(name, True, color)
+            small = toon_font(26).render(name, True, color)
             screen.blit(small, small.get_rect(center=(x, y + 16)))
             if not pad_in_use() or number - first - 1 == tree_cursor:
                 badge = button_icon("ENTER") if pad_in_use() else f"key:{number - first}"
@@ -4228,7 +4238,7 @@ def draw_cockpit_aura():
 
 def corner_line(text, y):
     """A smaller message in the top left; the status box has the right."""
-    label = ToonFont(None, 28).render(text, True, (255, 255, 255))
+    label = toon_font(28).render(text, True, (255, 255, 255))
     screen.blit(label, label.get_rect(topleft=(10, y)))
 
 
@@ -5943,7 +5953,7 @@ def portal_scene(dark):
         name = "THE DARK HOLE" if dark else "THE VOID"
         message_line(("Gravity has you..." if dark else "Space is splitting...") if t < 130 else
                      ("Falling in!" if dark else "The Rift Maw!" if t < 170 else "Swallowed!") if t < 192 else name, 60)
-        button_prompt("ENTER", "to skip", (WIDTH // 2, HEIGHT - 24), (200, 200, 230), ToonFont(None, 24))
+        button_prompt("ENTER", "to skip", (WIDTH // 2, HEIGHT - 24), (200, 200, 230), toon_font(24))
         if t >= 182:  # swallowed: flash, then fade to black with the name
             veil = pygame.Surface((WIDTH, HEIGHT))
             veil.fill((200, 160, 255) if dark else (210, 255, 245))
@@ -6038,7 +6048,7 @@ def run_void(level):
         draw_void_rift(WIDTH // 2, HEIGHT // 2, 320, t)
         message_line("BONUS BATTLE", 90)
         message_line("The void is choosing...", 140)
-        corner = ToonFont(None, 30).render("Take 3 hits and your run is over!", True, (255, 130, 150))
+        corner = toon_font(30).render("Take 3 hits and your run is over!", True, (255, 130, 150))
         screen.blit(corner, corner.get_rect(center=(WIDTH // 2, 540)))
         for row, battle in enumerate(VOID_BATTLES):
             lit = row == (start + step) % len(VOID_BATTLES)
@@ -6441,7 +6451,7 @@ def draw_ladder(ladder, my_place, score, button=""):
         label = use.render(text, True, color)
         screen.blit(label, label.get_rect(**where))
 
-    small = ToonFont(None, 26)
+    small = toon_font(26)
     if not button:
         register((0, 0, WIDTH, HEIGHT), pygame.K_r)
     if score is None:
@@ -6616,7 +6626,7 @@ def draw_trader(t):
             art.fill((255, 240, 150) if lit else (130, 104, 60), (c - 18 + i * 6, c + 11, 2, 2))
 
     pixel_blit(STORE_X, STORE_Y + bob, 105, paint)
-    label = ToonFont(None, 26).render("Trade ship", True, (255, 220, 80))
+    label = toon_font(26).render("Trade ship", True, (255, 220, 80))
     screen.blit(label, label.get_rect(center=(STORE_X, STORE_Y - 88 + bob)))
 
 
@@ -6690,9 +6700,9 @@ def run_store():
             glass_button((70, 178 + row * 58, WIDTH - 140, 50), f"{name}  -  {tag}",
                          (AQUA, MINT, PINK, SUN, PLUM, AQUA)[row], icon=icon, lit=row == choice, size=30)
         write(note, font, (255, 255, 255), 545)
-        write("You get 1 credit for every point", ToonFont(None, 26), (200, 190, 240), 590)
+        write("You get 1 credit for every point", toon_font(26), (200, 190, 240), 590)
         draw_words(f"[[{'pad:' + button_label('B') if pad_in_use() else 'key:Esc'}]] leave the shop",
-                   (WIDTH // 2, 625), use=ToonFont(None, 26))
+                   (WIDTH // 2, 625), use=toon_font(26))
         pygame.display.flip()
         clock.tick(30)
 
@@ -6824,7 +6834,7 @@ def device_prompt(blink):
     accent = {"PlayStation": (90, 150, 255), "Xbox": (90, 220, 90), "Generic": (255, 210, 80),
               "Touch": (255, 120, 200), "PC": (200, 200, 230)}[device]
     panel = pygame.Rect(60, HEIGHT - 160, WIDTH - 120, 140)
-    small = ToonFont(None, 26)
+    small = toon_font(26)
 
     def write(text, font, color, **where):
         label = font.render(text, True, color)
@@ -6985,7 +6995,7 @@ def age_gate():
         screen.fill((12, 4, 28))
         for text, size, color, y in (("18+", 130, (255, 90, 130), 170), ("ADULTS ONLY", 52, (255, 255, 255), 270),
                                      ("Are you 18 or older?", 34, (200, 200, 240), 350)):
-            words = ToonFont(None, size).render(text, True, color)
+            words = toon_font(size).render(text, True, color)
             screen.blit(words, words.get_rect(center=(WIDTH // 2, y)))
         for i, (label, color) in enumerate((("Yes, I am 18 or older", MINT), ("No, close the game", PINK))):
             glass_button(buttons[i], label, color, lit=choice == i, size=28,
@@ -7177,9 +7187,9 @@ def title_screen():
         bob = math.sin(t / 35) * 4
         screen.blit(name, name.get_rect(midtop=(WIDTH // 2, 18 + bob)))
         screen.blit(second, second.get_rect(midtop=(WIDTH // 2, 172 + bob)))
-        rated = ToonFont(None, 34).render("18+", True, (255, 90, 130))
+        rated = toon_font(34).render("18+", True, (255, 90, 130))
         screen.blit(rated, rated.get_rect(topright=(WIDTH - 14, 12)))
-        extra_title = ToonFont(None, 32).render("ROYAL RESCUE", True, (255, 220, 110))
+        extra_title = toon_font(32).render("ROYAL RESCUE", True, (255, 220, 110))
         screen.blit(extra_title, extra_title.get_rect(center=(WIDTH // 2, 300 + bob)))
         screen.blit(credit, credit.get_rect(midtop=(WIDTH // 2, 314 + bob)))
         t += 1
@@ -7763,7 +7773,7 @@ while running:
         screen.blit(font.render(f"Level: {level}", True, (255, 255, 255)), (10, 38))
         if points_left(score) > 0:
             draw_words(f"{tok('T')} skill tree ({points_left(score)})", color=(255, 230, 80), left=(10, 80))
-        place = ToonFont(None, 24).render(GALAXIES[sector_number(score) % len(GALAXIES)] + " Galaxy", True, (200, 200, 255))
+        place = toon_font(24).render(GALAXIES[sector_number(score) % len(GALAXIES)] + " Galaxy", True, (200, 200, 255))
         screen.blit(place, place.get_rect(center=(WIDTH // 2, 20)))
         if level > shown_level:  # just levelled up: show a banner for 2 seconds
             shown_level, banner_time = level, 120
@@ -7772,7 +7782,7 @@ while running:
             banner = font.render(f"Level {level}!", True, (255, 230, 80))
             screen.blit(banner, banner.get_rect(center=(WIDTH // 2, HEIGHT // 3)))
             if str(now_playing).startswith("level ") and settings["music"] and not custom_on:
-                song = ToonFont(None, 26).render(f"Song: {LEVEL_SONGS[int(now_playing[6:])]}", True, (190, 230, 255))
+                song = toon_font(26).render(f"Song: {LEVEL_SONGS[int(now_playing[6:])]}", True, (190, 230, 255))
                 screen.blit(song, song.get_rect(center=(WIDTH // 2, HEIGHT // 3 + 34)))
         if SHOW_BUTTONS and not game_over:
             glass_button(SAVE_BUTTON, "Save", MINT, size=24,
@@ -7792,7 +7802,7 @@ while running:
         if saved_note:
             saved_note -= 1
             draw_proton(WIDTH - 55, 500, SAVE_SHOWS - saved_note)
-            label = ToonFont(None, 26).render("Saving...", True, (170, 255, 255))
+            label = toon_font(26).render("Saving...", True, (170, 255, 255))
             screen.blit(label, label.get_rect(midright=(WIDTH - 98, 500)))
 
         if game_over and blown_up and not (warp["spare"] or extra["lives"]):  # truly over

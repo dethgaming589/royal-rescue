@@ -22,6 +22,8 @@ android.presplash_color = #0C041C
 android.api = 36
 android.archs = arm64-v8a, armeabi-v7a
 p4a.bootstrap = sdl2
+# release builds would otherwise make a store bundle (.aab), which a phone cannot install
+android.release_artifact = apk
 android.accept_sdk_license = True
 
 [buildozer]
