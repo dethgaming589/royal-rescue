@@ -5,7 +5,7 @@ package.name = royalrescue
 package.domain = org.example
 source.dir = .
 source.include_exts = py,png,dat
-version = 2.1
+version = 2.2
 # pygame-ce is built by the recipe in p4a-recipes
 requirements = python3==3.14.2,hostpython3==3.14.2,pygame-ce
 p4a.local_recipes = ./p4a-recipes

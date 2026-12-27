@@ -1273,7 +1273,7 @@ def translate(events):
             fingers.pop(finger, None)
             if key is not None:
                 fingers[finger] = key
-                out.append(pygame.event.Event(pygame.KEYDOWN, key=key))
+                out.append(pygame.event.Event(pygame.KEYDOWN, key=key, button=True))  # an on-screen button
     return out
 
 
@@ -5033,6 +5033,7 @@ def run_caverns(planet, color, hearts, speed, fire_gap, dark=False):
                 return None
             if event.type == pygame.KEYDOWN:
                 w_key = getattr(event, "pressed", None) == bound_key("Up")  # W, but not the Up arrow or D-pad
+                w_key = w_key or getattr(event, "button", False)  # the UP button on the glass jumps too
                 if (event.key == JUMP or (event.key == pygame.K_UP and w_key)) and (grounded or grace):
                     fall, grace = -12.0, 0
                 if event.key == pygame.K_SPACE:
