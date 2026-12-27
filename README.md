@@ -62,6 +62,18 @@ Fly from galaxy to galaxy, land on planets and free the captured princesses. Bea
 | `android/` | Android build settings |
 | `media/` | Screenshots and the video preview |
 
+## Download
+
+Get the newest version from the [latest release](https://github.com/dethgaming589/royal-rescue/releases/latest). No GitHub account is needed.
+
+| System | File | How to start it |
+|---|---|---|
+| Windows | `RoyalRescue-windows.zip` | Unzip it, then open `RoyalRescue.exe` inside. Your saves stay in that folder. |
+| Linux | `RoyalRescue-linux.tar.gz` | See [Extract and install a downloaded build](#extract-and-install-a-downloaded-build). |
+| Android 7 or newer | `RoyalRescue.apk` | Open it on your phone and allow the install. See [On an Android phone](#on-an-android-phone). |
+
+Windows may warn about an unknown publisher because the file is not signed.
+
 ## Install on Linux
 
 One command downloads the game, builds it and adds it to your app launcher. Run it again to update.
@@ -82,7 +94,7 @@ The first build needs an internet connection and takes a few minutes.
 
 ## Extract and install a downloaded build
 
-If you downloaded the Linux build (from **Actions**, under **Artifacts**) into your Downloads folder, one command finds the newest one, extracts it into a new folder and installs it. It works with the `.zip` or the `.tar.gz`.
+If you downloaded the Linux build (from the latest release, or from **Actions**, under **Artifacts**) into your Downloads folder, one command finds the newest one, extracts it into a new folder and installs it. It works with the `.zip` or the `.tar.gz`.
 
 **Royal Rescue**
 
