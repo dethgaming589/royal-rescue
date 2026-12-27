@@ -219,7 +219,7 @@ The top ten are saved automatically while you play, in `scores/royal_top_scores.
 
 The list shows after every game over. To look at it any time, open **Settings** and choose **High scores** (**H**).
 
-When a run makes the top ten, you put in three initials, arcade style. Up and down change the letter, left and right move, and a keyboard can simply type them. With a controller, a virtual keyboard comes up instead: the D-pad moves, the bottom button types, the right button deletes and Start finishes. Scores without initials show `player_name` from the settings file (`dethdatgamer`).
+When a run makes the top ten, you put in three initials, arcade style. Up and down change the letter, left and right move, and a keyboard can simply type them. With a controller, a virtual keyboard comes up instead: the D-pad moves, the bottom button types, the right button deletes and Start finishes. Scores without initials show `player_name` from the settings file, or `---` if that is empty.
 
 ## How to remove
 

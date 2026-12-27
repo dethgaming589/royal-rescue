@@ -370,12 +370,16 @@ settings = {"controls": "Auto", "music": True, "sound": True, "pad_type": "Auto"
             "music_source": "Game", "music_folder": "", "display": "Full screen", "resolution": "Auto",
             "music_volume": 100, "sound_volume": 100, "shake": True, "upscaler": "Sharp", "song": "Auto",
             "keep_song": False, "adult": False,
-            "player_name": "dethdatgamer", "initials": "DDG"}
+            "player_name": "", "initials": ""}
 try:
     with open(SETTINGS_FILE) as file:
         settings.update(json.load(file))
 except (OSError, ValueError):
     pass  # first run, or an unreadable file: use the defaults
+OLD_NAMES = ("dethdatgamer", "DDG")  # the built-in name that was removed
+for key in ("player_name", "initials"):  # settings saved by an older copy still hold it
+    if settings[key] in OLD_NAMES:
+        settings[key] = ""
 # AMD FSR and NVIDIA Image Scaling are applied by gamescope (Linux), so the game starts itself inside it
 GPU_UPSCALERS = {"AMD FSR": "fsr", "NVIDIA NIS": "nis"}
 CAN_GPU_UPSCALE = sys.platform.startswith("linux") and not ON_PHONE
@@ -1574,6 +1578,9 @@ def load_scores():
                       "run": e.get("run"), "name": str(e.get("name") or "")[:12]} for e in json.load(file)]
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return []  # first run, or an unreadable file
+    for entry in saved:
+        if entry["name"] in OLD_NAMES:
+            entry["name"] = ""
     return sorted(saved, key=lambda e: -e["score"])[:10]
 
 
@@ -6453,7 +6460,7 @@ def draw_ladder(ladder, my_place, score, button=""):
             entry = ladder[row]
             write(f"{entry['score']}", small, color, midright=(208, y))
             write(f"Lvl {entry['level']}", small, color, midleft=(228, y))
-            write(str(entry.get("name") or settings["player_name"])[:12], small, color, midright=(WIDTH - 60, y))
+            write(str(entry.get("name") or settings["player_name"] or "---")[:12], small, color, midright=(WIDTH - 60, y))
         else:
             write("-", small, (140, 130, 170), midright=(208, y))
     if button:
