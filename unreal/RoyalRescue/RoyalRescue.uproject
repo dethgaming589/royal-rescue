@@ -3,7 +3,7 @@
   "EngineAssociation": "5.8",
   "Modules": [{ "Name": "RoyalRescue", "Type": "Runtime", "LoadingPhase": "Default" }],
   "Plugins": [
-    { "Name": "ModelContextProtocol", "Enabled": true, "Optional": true },
-    { "Name": "AllToolsets", "Enabled": true, "Optional": true }
+    { "Name": "ModelContextProtocol", "Enabled": true, "Optional": true, "TargetAllowList": ["Editor"] },
+    { "Name": "AllToolsets", "Enabled": true, "Optional": true, "TargetAllowList": ["Editor"] }
   ]
 }

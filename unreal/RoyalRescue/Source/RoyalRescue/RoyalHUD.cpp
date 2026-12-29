@@ -179,7 +179,13 @@ void ARoyalHUD::ReadControls()
         TouchX = (FingerX - Left) / Zoom;
         TouchY = (FingerY - Top) / Zoom;
         const bool bNew = !bWasTouching;
-        if (State == EState::Initials)
+        if (State == EState::Age)
+        {
+            // a phone has no mouse, so the two answers take a tap as well
+            if (bNew && TouchY > 415.f && TouchY < 490.f) { Keys.Answer = 1; }
+            else if (bNew && TouchY > 500.f && TouchY < 575.f) { Keys.Answer = 2; }
+        }
+        else if (State == EState::Initials)
         {
             if (bNew && TouchY > 500.f)
             {
